@@ -245,6 +245,26 @@ docker compose up -d --build
 
 Остановить: `docker compose down` (добавьте `-v`, чтобы также удалить том с базой данных).
 
+#### Готовый образ
+
+Каждый push в `main` публикует образ для `linux/amd64` в GitHub Container Registry, поэтому локальную
+сборку можно пропустить. Положите рядом с `docker-compose.yml` (нужен Docker Compose 2.24+):
+
+```yaml
+# docker-compose.override.yml
+services:
+  app:
+    image: ghcr.io/al3xandermakunin/auto-telegram-news:latest
+    build: !reset null
+```
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Теги: `latest` и `sha-<commit>` для `main`, `X.Y.Z` и `X.Y` для отправленных git-тегов `vX.Y.Z`.
+
 ### Развёртывание в Timeweb Cloud
 
 Панель рассчитана на App Platform: приложение собирается из `Dockerfile` прямо из этого
