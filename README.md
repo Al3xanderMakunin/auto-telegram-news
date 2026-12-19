@@ -248,6 +248,26 @@ beyond local testing, since `docker-compose.yml` builds `DATABASE_URL` from thes
 
 To stop: `docker compose down` (add `-v` to also wipe the database volume).
 
+#### Prebuilt image
+
+Every push to `main` publishes a `linux/amd64` image to GitHub Container Registry, so you can skip
+the local build. Put this next to `docker-compose.yml` (requires Docker Compose 2.24+):
+
+```yaml
+# docker-compose.override.yml
+services:
+  app:
+    image: ghcr.io/al3xandermakunin/auto-telegram-news:latest
+    build: !reset null
+```
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Tags: `latest` and `sha-<commit>` for `main`, `X.Y.Z` and `X.Y` for pushed `vX.Y.Z` git tags.
+
 ### Deploy to Timeweb Cloud
 
 The panel is built for App Platform: the app is built from the `Dockerfile` in this repository,
